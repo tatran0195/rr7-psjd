@@ -1,0 +1,16 @@
+node_modules/
+build/
+.react-router/
+/public/sql-wasm.wasm
+*.db
+*.db-wal
+*.db-shm
+.env
+# transient test artifacts
+*-test.db*
+i18n-test-root/
+media-test-root/
+test-watch-root/
+content/docs/bench/
+ui-shots/
+/test-results/

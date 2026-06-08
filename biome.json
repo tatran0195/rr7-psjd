@@ -1,0 +1,125 @@
+{
+    "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "ignoreUnknown": false,
+        "includes": [
+            "**",
+            "!src/routeTree.gen.ts",
+            "!src/utils/content/transformers/csv"
+        ]
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4
+    },
+    "assist": {
+        "actions": {
+            "source": {
+                "organizeImports": {
+                    "level": "on",
+                    "options": {
+                        "groups": [
+                            [":NODE:", ":PACKAGE_WITH_PROTOCOL:", ":PACKAGE:"],
+                            ":BLANK_LINE:",
+                            [":ALIAS:"],
+                            ":BLANK_LINE:",
+                            [":PATH:"],
+                            ":BLANK_LINE:",
+                            "./**/*.scss"
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "linter": {
+        "enabled": true,
+        "domains": {
+            "project": "all",
+            "react": "all"
+        },
+        "rules": {
+            "recommended": true,
+            "a11y": {
+                "noSvgWithoutTitle": "off",
+                "useButtonType": "off",
+                "useMediaCaption": "off"
+            },
+            "correctness": {
+                "useHookAtTopLevel": "error",
+                "useImportExtensions": "off",
+                "noUnresolvedImports": "off",
+                "useUniqueElementIds": "off",
+                "noUndeclaredDependencies": "off"
+            },
+            "nursery": {
+                "noFloatingPromises": "off",
+                "useAwaitThenable": "off"
+            },
+            "suspicious": {
+                "useGoogleFontDisplay": "error",
+                "noDocumentImportInPage": "error",
+                "noNonNullAssertedOptionalChain": "off",
+                "noArrayIndexKey": "off",
+                "noHeadImportInDocument": "error",
+                "noTsIgnore": "off"
+            },
+            "style": {
+                "noHeadElement": "error",
+                "noNonNullAssertion": "off",
+                "useComponentExportOnlyModules": "off"
+            },
+            "performance": {
+                "noImgElement": "off"
+            }
+        }
+    },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
+        },
+        "formatter": {
+            "quoteStyle": "double"
+        }
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "double"
+        },
+        "parser": {
+            "unsafeParameterDecoratorsEnabled": true
+        },
+        "globals": []
+    },
+    "overrides": [
+        {
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noHeadElement": "off"
+                    }
+                }
+            },
+            "includes": ["src/routes/__root.tsx"]
+        },
+        {
+            "includes": ["test/**/*.ts", "test/**/*.tsx"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noNonNullAssertion": "off"
+                    },
+                    "suspicious": {
+                        "noExplicitAny": "off"
+                    }
+                }
+            }
+        }
+    ]
+}
